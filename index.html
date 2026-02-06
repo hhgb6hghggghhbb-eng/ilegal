@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARP — Guia Ilegal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e0e6f0;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a0a 0%, #3a3210 50%, #1a1a0a 100%);
+            border-bottom: 3px solid #f59e0b;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f59e0b' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+            position: relative;
+        }
+
+        .hero h1 .badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: #000;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            vertical-align: super;
+            margin-left: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            color: #c0a060;
+            margin-top: 8px;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px 12px 44px;
+            border: 2px solid #5a4a10;
+            border-radius: 12px;
+            background: #1a1508;
+            color: #e0e6f0;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: #f59e0b;
+        }
+
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            background: #1a1508;
+            color: #d4a84a;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #3a2a10;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: #2a2010;
+            color: #f0c060;
+            border-color: #f59e0b;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon { font-size: 1.5rem; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: #1a1810;
+            border: 1px solid #2e2a1a;
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .card .cmd {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 4px;
+        }
+
+        .card .desc {
+            color: #9a8a6a;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .card .usage {
+            background: #0a0805;
+            border: 1px solid #2e2a1a;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #fcd34d;
+        }
+
+        .card .usage::before {
+            content: '💡 ';
+        }
+
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .key-table thead th {
+            background: #1a1810;
+            color: #fbbf24;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .key-table tbody tr {
+            border-bottom: 1px solid #2a2515;
+            transition: background 0.2s;
+        }
+
+        .key-table tbody tr:hover {
+            background: #1a1810;
+        }
+
+        .key-table td {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        .key-badge {
+            display: inline-block;
+            background: #5a4a10;
+            color: #fcd34d;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #7a6a20;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-resource { background: #1e3a2033; color: #4ade80; border: 1px solid #2a5a3a; }
+
+        .info-box {
+            background: #1a1810;
+            border: 1px solid #f59e0b44;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #c0a060;
+        }
+
+        .info-box strong {
+            color: #fbbf24;
+        }
+
+        .hidden { display: none !important; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #4a5568;
+            font-size: 0.8rem;
+            border-top: 1px solid #2a2515;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>💀 Guia Ilegal <span class="badge">UNDERGROUND</span></h1>
+    <p>Drogas, heists, mercado negro, chop shop e atividades ilegais</p>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar comando, tecla ou ação..." oninput="filterAll()">
+    </div>
+</div>
+
+<div class="container">
+
+    <nav class="nav-links">
+        <a href="#drogas">Drogas</a>
+        <a href="#heroina">Heroína</a>
+        <a href="#moonshine">Moonshine</a>
+        <a href="#venda">Venda de Drogas</a>
+        <a href="#trapphone">Trapphone</a>
+        <a href="#mercadonegro">Mercado Negro</a>
+        <a href="#blueprints">Blueprints / Armas</a>
+        <a href="#weaponcraft">Weaponcraft</a>
+        <a href="#chopshop">Chop Shop</a>
+        <a href="#roubo">Roubo Residencial</a>
+        <a href="#smash">Smash & Grab</a>
+        <a href="#vanheist">Van Heist</a>
+        <a href="#ammolab">Ammo Lab</a>
+        <a href="#lavagem">Lavagem de Dinheiro</a>
+        <a href="#lockpick">Lockpick & Ferramentas</a>
+        <a href="#gangs">Gangues & Territórios</a>
+        <a href="#teclas">Teclas Ilegais</a>
+    </nav>
+
+    <div class="info-box">
+        <strong>Nota:</strong> Atividades ilegais funcionam por interação no mundo (ox_target, itens, locais). A maioria dos comandos aqui são de <strong>uso do jogador</strong> — comandos admin de drogas/heists estão no Guia Admin. Use o <strong>trapphone</strong> (F8) para acessar o mercado negro e encomendas.
+    </div>
+
+    <!-- DROGAS (u_drugs) -->
+    <div class="section" id="drogas">
+        <div class="section-title"><span class="icon">🌿</span> Drogas — Sistema de Plantação (u_drugs)</div>
+        <div class="card-grid">
+            <div class="card" data-search="droga plantar semente weed maconha">
+                <div class="cmd">Tecla 1 — Plantar Semente</div>
+                <div class="desc">Pressione 1 perto de um local de plantação com semente no inventário para plantar</div>
+                <div class="usage">Perto do local de plantação, com semente</div>
+            </div>
+            <div class="card" data-search="droga interagir planta regar">
+                <div class="cmd">E — Interagir com Planta</div>
+                <div class="desc">Regar, fertilizar, colher ou verificar a planta</div>
+                <div class="usage">Perto de uma planta ativa</div>
+            </div>
+            <div class="card" data-search="droga menu navegar">
+                <div class="cmd">Setas ← → — Navegar Menu</div>
+                <div class="desc">Navegar pelas opções no menu de drogas</div>
+                <div class="usage">Dentro do menu de drogas</div>
+            </div>
+            <div class="card" data-search="droga cancelar sair">
+                <div class="cmd">Backspace / ESC — Sair do Menu</div>
+                <div class="desc">Cancelar ou sair do menu de drogas</div>
+                <div class="usage">Dentro do menu de drogas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEROÍNA -->
+    <div class="section" id="heroina">
+        <div class="section-title"><span class="icon">💉</span> Heroína — Mesa de Corte (craft-heroina)</div>
+        <div class="card-grid">
+            <div class="card" data-search="heroina mesa corte crafting">
+                <div class="cmd">E — Interagir com Mesa de Corte</div>
+                <div class="desc">Abrir a estação de processamento de heroína</div>
+                <div class="usage">Perto da mesa de corte</div>
+            </div>
+            <div class="card" data-search="heroina click craftar processar">
+                <div class="cmd">Click Esquerdo — Interagir/Craftar</div>
+                <div class="desc">Clicar para processar na estação de crafting</div>
+                <div class="usage">Na mesa de corte ativa</div>
+            </div>
+            <div class="card" data-search="heroina cancelar sair">
+                <div class="cmd">Backspace / ESC — Sair</div>
+                <div class="desc">Cancelar e sair do menu de crafting de heroína</div>
+                <div class="usage">No menu de crafting</div>
+            </div>
+        </div>
+        <div class="info-box" style="margin-top: 12px;">
+            <strong>Mesa de Corte:</strong> Use <strong>X</strong> para cancelar o processo de empacotamento enquanto estiver na mesa de corte (mesa-corte).
+        </div>
+    </div>
+
+    <!-- MOONSHINE -->
+    <div class="section" id="moonshine">
+        <div class="section-title"><span class="icon">🥃</span> Moonshine (pedro_moonshine)</div>
+        <div class="card-grid">
+            <div class="card" data-search="moonshine destilaria interagir">
+                <div class="cmd">E — Interagir com Destilaria</div>
+                <div class="desc">Interagir com o equipamento de moonshine</div>
+                <div class="usage">Perto da destilaria</div>
+            </div>
+            <div class="card" data-search="moonshine minigame atacar">
+                <div class="cmd">Click / R / Q / Space — Minigame</div>
+                <div class="desc">Controles do minigame de moonshine (ataque leve, pesado, alternativo)</div>
+                <div class="usage">Durante o minigame de moonshine</div>
+            </div>
+            <div class="card" data-search="moonshine menu navegar">
+                <div class="cmd">Setas ← → — Navegar Menu</div>
+                <div class="desc">Navegar pelas opções do menu de moonshine</div>
+                <div class="usage">Dentro do menu</div>
+            </div>
+            <div class="card" data-search="moonshine cancelar sair">
+                <div class="cmd">Backspace — Cancelar / Voltar</div>
+                <div class="desc">Sair do menu de moonshine</div>
+                <div class="usage">No menu do moonshine</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VENDA DE DROGAS -->
+    <div class="section" id="venda">
+        <div class="section-title"><span class="icon">💊</span> Venda de Drogas (op-drugselling)</div>
+        <div class="card-grid">
+            <div class="card" data-search="vender droga esquina corner dealing">
+                <div class="cmd">Comando de Corner Dealing</div>
+                <div class="desc">Iniciar venda de drogas na esquina (comando configurável via Config)</div>
+                <div class="usage">Dependente da configuração do servidor</div>
+            </div>
+            <div class="card" data-search="nivel level droga xp">
+                <div class="cmd">Comando de Nível</div>
+                <div class="desc">Verificar seu nível de vendedor de drogas (comando configurável via Config)</div>
+                <div class="usage">Dependente da configuração do servidor</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRAPPHONE -->
+    <div class="section" id="trapphone">
+        <div class="section-title"><span class="icon">📱</span> Trapphone (nc-trapphone)</div>
+        <div class="card-grid">
+            <div class="card" data-search="trapphone abrir fechar telefone">
+                <div class="cmd">/trapphone</div>
+                <div class="desc">Abrir ou fechar o trapphone (telefone do crime)</div>
+                <div class="usage">/trapphone — ou tecla F8</div>
+            </div>
+        </div>
+        <div class="info-box" style="margin-top: 12px;">
+            <strong>Dica:</strong> O trapphone é obtido via admin (<strong>/givetrapphone [id]</strong>) ou por meio de RP no servidor. Use-o para acessar o mercado negro e fazer encomendas ilegais.
+        </div>
+    </div>
+
+    <!-- MERCADO NEGRO -->
+    <div class="section" id="mercadonegro">
+        <div class="section-title"><span class="icon">🏴</span> Mercado Negro (qbox-blackmarket)</div>
+        <div class="card-grid">
+            <div class="card" data-search="reputacao mercado negro blackmarket">
+                <div class="cmd">/reputacao</div>
+                <div class="desc">Ver sua reputação atual no mercado negro</div>
+                <div class="usage">/reputacao</div>
+            </div>
+            <div class="card" data-search="rep reputacao mercado negro">
+                <div class="cmd">/rep</div>
+                <div class="desc">Alias curto para ver reputação no mercado negro</div>
+                <div class="usage">/rep</div>
+            </div>
+        </div>
+        <div class="info-box" style="margin-top: 12px;">
+            <strong>Reputação:</strong> Quanto mais alta sua reputação, mais itens ficam disponíveis no mercado negro. Ganhe reputação completando atividades ilegais.
+        </div>
+    </div>
+
+    <!-- BLUEPRINTS -->
+    <div class="section" id="blueprints">
+        <div class="section-title"><span class="icon">📜</span> Blueprints de Armas (pc-blueprints)</div>
+        <div class="card-grid">
+            <div class="card" data-search="blueprint planta arma aprendida">
+                <div class="cmd">/minhasplantas</div>
+                <div class="desc">Ver todos os blueprints/plantas de armas que você aprendeu</div>
+                <div class="usage">/minhasplantas</div>
+            </div>
+            <div class="card" data-search="blueprint planta arma english">
+                <div class="cmd">/myblueprints</div>
+                <div class="desc">Alias em inglês — listar blueprints aprendidos</div>
+                <div class="usage">/myblueprints</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEAPONCRAFT -->
+    <div class="section" id="weaponcraft">
+        <div class="section-title"><span class="icon">🔫</span> Weaponcraft — Bancada de Armas</div>
+        <div class="card-grid">
+            <div class="card" data-search="bancada spawnar arma craftar">
+                <div class="cmd">/spawnbancada</div>
+                <div class="desc">Spawnar uma bancada de crafting de armas</div>
+                <div class="usage">/spawnbancada</div>
+            </div>
+            <div class="card" data-search="menu arma craftar abrir">
+                <div class="cmd">/abrirmenu</div>
+                <div class="desc">Abrir o menu de weaponcraft</div>
+                <div class="usage">/abrirmenu</div>
+            </div>
+            <div class="card" data-search="estoque inventario arma peça">
+                <div class="cmd">/estoque</div>
+                <div class="desc">Verificar estoque/inventário de peças na bancada</div>
+                <div class="usage">/estoque</div>
+            </div>
+            <div class="card" data-search="remover bancada arma">
+                <div class="cmd">/removerbancadas</div>
+                <div class="desc">Remover bancadas de crafting</div>
+                <div class="usage">/removerbancadas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHOP SHOP -->
+    <div class="section" id="chopshop">
+        <div class="section-title"><span class="icon">🔧</span> Chop Shop (skeepy-chopshop)</div>
+        <div class="card-grid">
+            <div class="card" data-search="chop desmanche carro veiculo">
+                <div class="cmd">Chop Shop — Desmanchar Veículos</div>
+                <div class="desc">O desmanche de veículos funciona por interação no local. Leve veículos roubados ao chop shop para desmontar e vender peças.</div>
+                <div class="usage">Interação via ox_target no local do chop shop</div>
+            </div>
+        </div>
+        <div class="info-box" style="margin-top: 12px;">
+            <strong>Como funciona:</strong> Roube um veículo, leve ao local do chop shop e interaja. O processo envolve minigames e você recebe peças/itens como recompensa.
+        </div>
+    </div>
+
+    <!-- NP-CHOPPING -->
+    <div class="section" id="chopping" style="margin-top: -20px; margin-bottom: 40px;">
+        <div class="section-title"><span class="icon">🚘</span> Chopping — Roubo de Peças (np-chopping)</div>
+        <div class="card-grid">
+            <div class="card" data-search="chopping roubo peças hack minigame">
+                <div class="cmd">Chopping — Roubar Peças de Veículos</div>
+                <div class="desc">Sistema de roubo de peças automotivas. Envolve minigame de hack para extrair peças.</div>
+                <div class="usage">Interação no local designado</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROUBO RESIDENCIAL -->
+    <div class="section" id="roubo">
+        <div class="section-title"><span class="icon">🏠</span> Roubo Residencial (rp_burglary)</div>
+        <div class="card-grid">
+            <div class="card" data-search="roubo residencial casa burglary">
+                <div class="cmd">Roubo Residencial</div>
+                <div class="desc">Sistema de invasão de casas. Arrombe portas, vasculhe itens e fuja antes da polícia chegar. Ganha XP por roubos.</div>
+                <div class="usage">Interação via ox_target nas casas designadas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMASH & GRAB -->
+    <div class="section" id="smash">
+        <div class="section-title"><span class="icon">💥</span> Smash & Grab (kq_smash_n_grab)</div>
+        <div class="card-grid">
+            <div class="card" data-search="smash grab vitrine loja roubo rapido">
+                <div class="cmd">Smash & Grab — Roubo Rápido</div>
+                <div class="desc">Quebre vitrines de lojas para roubar itens rapidamente. Ação rápida que alerta a polícia.</div>
+                <div class="usage">Interação nas vitrines das lojas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VAN HEIST -->
+    <div class="section" id="vanheist">
+        <div class="section-title"><span class="icon">🚐</span> Van Heist (van_heist)</div>
+        <div class="card-grid">
+            <div class="card" data-search="van heist assalto furgao roubar">
+                <div class="cmd">Van Heist — Assalto de Furgão</div>
+                <div class="desc">Intercepte e roube furgões de valores. Atividade em grupo que envolve perseguição e arrombamento.</div>
+                <div class="usage">Interação via eventos no mapa</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AMMO LAB -->
+    <div class="section" id="ammolab">
+        <div class="section-title"><span class="icon">🧨</span> Ammo Lab (ammo_lab)</div>
+        <div class="card-grid">
+            <div class="card" data-search="ammo lab munição fabricar craftar">
+                <div class="cmd">Ammo Lab — Fabricar Munição</div>
+                <div class="desc">Laboratório clandestino de fabricação de munição. Interaja no local para produzir munição ilegal.</div>
+                <div class="usage">Interação via ox_target no local do lab</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAVAGEM DE DINHEIRO -->
+    <div class="section" id="lavagem">
+        <div class="section-title"><span class="icon">💸</span> Lavagem de Dinheiro (doleiro_moneywash)</div>
+        <div class="card-grid">
+            <div class="card" data-search="lavagem dinheiro doleiro lavar money wash">
+                <div class="cmd">Lavagem de Dinheiro — Doleiro</div>
+                <div class="desc">Lave dinheiro sujo através do doleiro. Sistema de contratos para converter dinheiro ilegal em limpo.</div>
+                <div class="usage">Interação no local do doleiro</div>
+            </div>
+            <div class="card" data-search="cancelar emote animacao">
+                <div class="cmd">/cancelemote</div>
+                <div class="desc">Cancelar emote/animação ativa durante a lavagem</div>
+                <div class="usage">/cancelemote</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ATM CARD -->
+    <div class="section" id="atm" style="margin-top: -20px; margin-bottom: 40px;">
+        <div class="section-title"><span class="icon">🏧</span> Roubo de ATM (atmcard)</div>
+        <div class="card-grid">
+            <div class="card" data-search="atm caixa eletronico roubo cartao">
+                <div class="cmd">Roubo de ATM</div>
+                <div class="desc">Use cartões clonados para roubar caixas eletrônicos. Envolve minigame e risco de alerta policial.</div>
+                <div class="usage">Interação nos caixas eletrônicos</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCKPICK & FERRAMENTAS -->
+    <div class="section" id="lockpick">
+        <div class="section-title"><span class="icon">🔓</span> Lockpick, Lasers & Ferramentas</div>
+        <div class="card-grid">
+            <div class="card" data-search="lockpick chaveiro arrombar porta">
+                <div class="cmd">Lockpick — Arrombar Fechaduras</div>
+                <div class="desc">Use lockpick do inventário para arrombar veículos e portas. Envolve minigame de habilidade.</div>
+                <div class="usage">Use o item lockpick do inventário</div>
+            </div>
+            <div class="card" data-search="laser alarme heist">
+                <div class="cmd">Lasers — Sistema de Alarmes</div>
+                <div class="desc">Desvie de lasers durante heists. Tocar em um laser aciona o alarme.</div>
+                <div class="usage">Durante heists com sistema de laser</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GANGUES -->
+    <div class="section" id="gangs">
+        <div class="section-title"><span class="icon">💀</span> Gangues & Territórios (sarp-zonas)</div>
+        <div class="card-grid">
+            <div class="card" data-search="gang gangue verificar info">
+                <div class="cmd">/checkgang</div>
+                <div class="desc">Ver informações da sua gang</div>
+                <div class="usage">/checkgang</div>
+            </div>
+            <div class="card" data-search="territorio mapa zona gang">
+                <div class="cmd">/myterritory</div>
+                <div class="desc">Ver o território controlado pela sua gang</div>
+                <div class="usage">/myterritory</div>
+            </div>
+            <div class="card" data-search="mapa gangs territorios zona todos">
+                <div class="cmd">/mapagangs</div>
+                <div class="desc">Alternar mapa de todos os territórios de gangs</div>
+                <div class="usage">/mapagangs</div>
+            </div>
+            <div class="card" data-search="sair gang deixar">
+                <div class="cmd">/leavegang</div>
+                <div class="desc">Sair da gang atual</div>
+                <div class="usage">/leavegang</div>
+            </div>
+            <div class="card" data-search="territorio diagnostico debug">
+                <div class="cmd">/diagterritory</div>
+                <div class="desc">Diagnóstico de problemas no território</div>
+                <div class="usage">/diagterritory</div>
+            </div>
+            <div class="card" data-search="roupa gang outfit">
+                <div class="cmd">/gangoutfits</div>
+                <div class="desc">Abrir menu de roupas da gang</div>
+                <div class="usage">/gangoutfits</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECLAS ILEGAIS -->
+    <div class="section" id="teclas">
+        <div class="section-title"><span class="icon">⌨️</span> Teclas & Binds — Atividades Ilegais</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Contexto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">F8</span></td><td>Abrir/fechar trapphone</td><td><span class="tag tag-resource">nc-trapphone</span></td></tr>
+                <tr><td><span class="key-badge">1</span></td><td>Plantar semente de droga</td><td><span class="tag tag-resource">u_drugs</span> — Perto do local de plantação</td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Interagir com planta / estação de craft / moonshine</td><td><span class="tag tag-resource">u_drugs / craft-heroina / moonshine</span></td></tr>
+                <tr><td><span class="key-badge">Click Esquerdo</span></td><td>Interagir no minigame de craft / moonshine</td><td><span class="tag tag-resource">craft-heroina / moonshine</span></td></tr>
+                <tr><td><span class="key-badge">R</span></td><td>Ataque leve (minigame moonshine)</td><td><span class="tag tag-resource">pedro_moonshine</span></td></tr>
+                <tr><td><span class="key-badge">Q</span></td><td>Ataque pesado (minigame moonshine)</td><td><span class="tag tag-resource">pedro_moonshine</span></td></tr>
+                <tr><td><span class="key-badge">Space</span></td><td>Ataque alternativo (minigame moonshine)</td><td><span class="tag tag-resource">pedro_moonshine</span></td></tr>
+                <tr><td><span class="key-badge">← →</span></td><td>Navegar menu (drogas / moonshine)</td><td><span class="tag tag-resource">u_drugs / moonshine</span></td></tr>
+                <tr><td><span class="key-badge">X</span></td><td>Cancelar empacotamento na mesa de corte</td><td><span class="tag tag-resource">mesa-corte</span></td></tr>
+                <tr><td><span class="key-badge">Backspace</span></td><td>Cancelar / Voltar nos menus ilegais</td><td><span class="tag tag-resource">Geral</span></td></tr>
+                <tr><td><span class="key-badge">ESC</span></td><td>Sair do menu de crafting / drogas</td><td><span class="tag tag-resource">craft-heroina / u_drugs</span></td></tr>
+                <tr><td><span class="key-badge">I</span></td><td>Interagir com crafting de attachment</td><td><span class="tag tag-resource">craftattachment</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- WEAPONCRAFT TECLAS -->
+    <div class="section">
+        <div class="section-title"><span class="icon">🎮</span> Teclas — Weaponcraft (Modo Posicionamento)</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Contexto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">W A S D</span></td><td>Mover objeto (frente/trás/esquerda/direita)</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">Q</span></td><td>Mover objeto para baixo</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Mover objeto para cima</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">Left Shift</span></td><td>Multiplicador de velocidade</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">Tab</span></td><td>Alternar modo (posição/rotação)</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">Setas ↑↓←→</span></td><td>Ajuste fino de posição</td><td>Modo ajuste fino</td></tr>
+                <tr><td><span class="key-badge">Numpad 2/4/6/8</span></td><td>Rotacionar objeto (pitch/roll)</td><td>Modo rotação</td></tr>
+                <tr><td><span class="key-badge">Enter</span></td><td>Confirmar posição</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">Backspace</span></td><td>Cancelar / Voltar</td><td>Modo posicionamento</td></tr>
+                <tr><td><span class="key-badge">ESC</span></td><td>Sair do menu</td><td>Modo posicionamento</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DICAS -->
+    <div class="section">
+        <div class="section-title"><span class="icon">💡</span> Dicas para Atividades Ilegais</div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="cmd">Trapphone (F8)</div>
+                <div class="desc">O trapphone é sua porta de entrada para o submundo. Use para acessar o mercado negro, encomendar itens ilegais e receber missões.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Reputação</div>
+                <div class="desc">Sua reputação (/rep) desbloqueia itens melhores no mercado negro. Complete atividades ilegais para aumentá-la progressivamente.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Blueprints de Armas</div>
+                <div class="desc">Aprenda blueprints (/minhasplantas) para desbloquear o craft de armas nas bancadas. Cada blueprint permite craftar um tipo de arma específico.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Cuidado com a Polícia</div>
+                <div class="desc">Atividades ilegais como smash & grab, roubo de ATM e van heist enviam alertas ao dispatch policial. Tenha sempre uma rota de fuga planejada.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">XP de Drogas</div>
+                <div class="desc">O sistema de drogas tem XP por tipo. Quanto mais XP, melhor a qualidade da produção e mais opções são desbloqueadas.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Territórios de Gang</div>
+                <div class="desc">Use /mapagangs para ver os territórios. Controlar territórios dá acesso a lojas exclusivas da gang e pontos de spawning de recursos.</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    SARP Server — Guia Ilegal — Gerado em Fevereiro 2026
+</footer>
+
+<script>
+function filterAll() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+        const text = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        card.classList.toggle('hidden', query && !text.includes(query));
+    });
+    document.querySelectorAll('.key-table tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.classList.toggle('hidden', query && !text.includes(query));
+    });
+}
+</script>
+
+</body>
+</html>
